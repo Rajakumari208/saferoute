@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <!-- Sheet Drag Handle Divider -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="#3B4262" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Submit Safety Report"
+        android:textColor="@color/off_white_text"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvTypeLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Select Report Category"
+        android:textColor="@color/muted_gray_blue"
+        android:textSize="12sp" />
+
+    <!-- Category Selector Chips Row 1 -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleReportType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:checkedButton="@+id/btnIncident"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIncident"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Incident"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            android:textSize="11sp"
+            app:strokeColor="@color/sos_red" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHazard"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Hazard"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            android:textSize="11sp"
+            app:strokeColor="@color/warning_amber" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSafe"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Safe Passage"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            android:textSize="11sp"
+            app:strokeColor="@color/teal_accent" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <!-- Category Selector Chips Row 2 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDarkSpot"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="Lighting"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            android:textSize="11sp"
+            app:strokeColor="@color/navy_card_elevated" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHarassment"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2dp"
+            android:layout_weight="1"
+            android:text="Harassment"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            android:textSize="11sp"
+            app:strokeColor="@color/navy_card_elevated" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCrowd"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2dp"
+            android:layout_weight="1"
+            android:text="Crowd"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            android:textSize="11sp"
+            app:strokeColor="@color/navy_card_elevated" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSuspicious"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="Suspicious"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            android:textSize="11sp"
+            app:strokeColor="@color/navy_card_elevated" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/etDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_rounded_input"
+        android:gravity="top"
+        android:hint="Describe what's happening..."
+        android:inputType="textMultiLine"
+        android:minLines="3"
+        android:padding="16dp"
+        android:textColor="@color/off_white_text"
+        android:textColorHint="@color/muted_gray_blue" />
+
+    <!-- Media Attachment Row: Photo/Video & Voice Note -->
+    <LinearLayout
+        android:id="@+id/layoutPhotoSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Photo/Video Picker Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAttachPhoto"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:text="📷 Photo/Video"
+            android:textAllCaps="false"
+            android:textColor="@color/teal_accent"
+            android:textSize="12sp"
+            app:strokeColor="@color/teal_accent" />
+
+        <!-- Voice Note Picker Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAttachAudio"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="🎙️ Voice Note"
+            android:textAllCaps="false"
+            android:textColor="@color/warning_amber"
+            android:textSize="12sp"
+            app:strokeColor="@color/warning_amber" />
+    </LinearLayout>
+
+    <!-- Preview Container for attached media -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/ivPhotoPreview"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@color/navy_card"
+            android:contentDescription="Photo attachment preview"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvAudioStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/warning_amber"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="@color/teal_accent"
+        android:text="Submit Report"
+        android:textColor="@color/navy_background"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:cornerRadius="28dp" />
+
+</LinearLayout>

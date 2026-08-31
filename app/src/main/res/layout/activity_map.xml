@@ -1,0 +1,1512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_background"
+    tools:context=".MapActivity">
+
+    <!-- Screen Parent Container for Map and Floating overlays -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="64dp"> <!-- Margined for Bottom Nav height -->
+
+        <!-- Fullscreen Map -->
+        <org.osmdroid.views.MapView
+            android:id="@+id/map"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Floating Header + Search Area -->
+        <LinearLayout
+            android:id="@+id/floatingHeaderArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:elevation="8dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Reusable Top Header -->
+            <include
+                android:id="@+id/topHeaderLayout"
+                layout="@layout/partial_top_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- Offline Map Status Banner -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardOfflineMapBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="#CC854F00"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/baseline_security_24"
+                        app:tint="#F2B84B" />
+
+                    <TextView
+                        android:id="@+id/tvOfflineBannerText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="Offline Mode — Displaying Cached Map"
+                        android:textColor="#F2B84B"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Google Maps-like Floating Search Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/searchCard"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                app:cardBackgroundColor="#B3101426"
+                app:cardCornerRadius="25dp"
+                app:cardElevation="4dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="12dp">
+
+                    <ImageView
+                        android:id="@+id/ivSearchIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_search"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/teal_accent" />
+
+                    <ImageButton
+                        android:id="@+id/btnBackSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <EditText
+                        android:id="@+id/etSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:hint="Where do you want to go?"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="12dp"
+                        android:textColor="@color/off_white_text"
+                        android:textColorHint="@color/muted_gray_blue"
+                        android:textSize="15sp"
+                        app:layout_constraintEnd_toStartOf="@+id/ibVoiceSearch"
+                        app:layout_constraintStart_toEndOf="@id/ivSearchIcon" />
+
+                    <ImageButton
+                        android:id="@+id/ibVoiceSearch"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Search by voice"
+                        android:src="@drawable/ic_mic_24"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:tint="@color/teal_accent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Floating POI Filter Bar (Police, Hospitals, Tourist, Hotels, Safe Haven) -->
+            <HorizontalScrollView
+                android:id="@+id/poiFiltersScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/cgPoiFilters"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:singleLine="true"
+                    app:singleSelection="false">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipPoiPolice"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🚔 Police"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="#3F51B5"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipPoiHospital"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🏥 Hospitals"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="#E5484D"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipPoiTourist"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📸 Tourist"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="#FFD700"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipPoiHotel"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🏨 Hotels"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="#9C27B0"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipPoiSafeHaven"
+                        style="@style/Widget.MaterialComponents.Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🛡️ Safe Haven"
+                        android:textColor="@color/navy_background"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:chipBackgroundColor="@color/teal_accent" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDownloadOfflineMap"
+                        style="@style/Widget.MaterialComponents.Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📥 Download Area Map"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="@color/teal_accent"
+                        app:chipStrokeWidth="1dp" />
+
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
+            <!-- Search Autocomplete Suggestions Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardSuggestions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/navy_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvSearchSuggestions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxHeight="200dp"
+                    android:padding="8dp" />
+            </androidx.cardview.widget.CardView>
+
+            <!-- Floating Route Modes Selector Bar -->
+            <HorizontalScrollView
+                android:id="@+id/routeModesScroll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/cgRouteModes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipModeSafest"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🛡️ Safest"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="@color/teal_accent"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipModeFastest"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚡ Fastest"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="@color/teal_accent"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipModeTourist"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📸 Tourist"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="@color/teal_accent"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipModeAccessible"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="♿ Accessible"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="@color/navy_card"
+                        app:chipStrokeColor="@color/teal_accent"
+                        app:chipStrokeWidth="1dp" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <!-- Active Navigation TOP Banner (FIX A) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardNavTop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/navy_card_elevated"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="10dp"
+            app:layout_constraintTop_toBottomOf="@+id/floatingHeaderArea">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Off-Route Banner (FIX C) -->
+                <TextView
+                    android:id="@+id/tvOffRouteBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_pill_button"
+                    android:backgroundTint="#26F2B84B"
+                    android:gravity="center"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="⚠️ Moved off suggested route"
+                    android:textColor="@color/warning_amber"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ivNavManeuver"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/baseline_security_24"
+                        app:tint="@color/teal_accent" />
+
+                    <TextView
+                        android:id="@+id/tvNavInstruction"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Proceed along the safest route."
+                        android:textColor="@color/off_white_text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Proactive Safety Alert -->
+                <LinearLayout
+                    android:id="@+id/layoutProactiveAlert"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_pill_button"
+                    android:backgroundTint="#26E5484D"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="8dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@android:drawable/ic_dialog_alert"
+                        app:tint="@color/sos_red" />
+
+                    <TextView
+                        android:id="@+id/tvProactiveAlertText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="Incident reported ahead"
+                        android:textColor="@color/sos_red"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Nearby Safe Haven Pop-up (FIX D) - Custom View approach -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/chipSafeHavenAlert"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/safe_emerald"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardNavTop">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/baseline_security_24"
+                    app:tint="@color/white" />
+                <TextView
+                    android:id="@+id/tvSafeHavenName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Safe Haven nearby"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Active Navigation BOTTOM Panel (FIX B) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardNavBottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="85dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/navy_card_elevated"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="12dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Collapsible Safety Info Row -->
+                <LinearLayout
+                    android:id="@+id/layoutNavSafetySummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="12dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/baseline_security_24"
+                        app:tint="@color/teal_accent" />
+
+                    <TextView
+                        android:id="@+id/tvNavSafetyScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Score: 86%"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvNavRiskLevel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_pill_button"
+                        android:backgroundTint="@color/safe_emerald"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="1dp"
+                        android:text="LOW RISK"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <View android:layout_width="0dp" android:layout_height="1px" android:layout_weight="1" />
+
+                    <ImageView
+                        android:id="@+id/ivExpandSafety"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/muted_gray_blue" />
+                </LinearLayout>
+
+                <!-- Expanded Safety Factors (Initially Hidden) -->
+                <LinearLayout
+                    android:id="@+id/layoutNavSafetyExpanded"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:paddingBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/tvNavSafetyFactors"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Good lighting • High activity • Police nearby"
+                        android:textColor="@color/muted_gray_blue"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#20FFFFFF"
+                    android:layout_marginBottom="12dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvNavBottomETA"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-- min"
+                            android:textColor="@color/teal_accent"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvNavBottomDistTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-- km • -- min left"
+                            android:textColor="@color/muted_gray_blue"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEndNav"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="@color/sos_red"
+                        android:text="End"
+                        android:textColor="@color/white"
+                        app:cornerRadius="20dp" />
+
+                    <ImageButton
+                        android:id="@+id/btnMuteNav"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Toggle voice guidance mute"
+                        android:src="@drawable/ic_volume_up_24"
+                        app:tint="@color/teal_accent" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnShareLiveLocation"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Share"
+                        android:textColor="@color/teal_accent"
+                        android:textSize="12sp"
+                        app:icon="@drawable/ic_share_24"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/teal_accent" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCopyLiveLocation"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Copy Link"
+                        android:textColor="@color/teal_accent"
+                        android:textSize="12sp"
+                        app:icon="@android:drawable/ic_menu_share"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/teal_accent" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Safety Heatmap Overlay Toggle Button -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabHeatmapToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="225dp"
+            android:contentDescription="Toggle Safety Heatmap Overlay"
+            android:src="@drawable/baseline_security_24"
+            app:backgroundTint="@color/navy_card_elevated"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:tint="@color/teal_accent" />
+
+        <!-- Current Location / Re-center Button -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabMyLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="160dp"
+            android:contentDescription="Locate me on map"
+            android:src="@android:drawable/ic_menu_mylocation"
+            app:backgroundTint="@color/teal_accent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:tint="@color/navy_background" />
+
+        <!-- Loader -->
+        <ProgressBar
+            android:id="@+id/progressBarLoading"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:indeterminateTint="@color/teal_accent"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Safe Places FAB (Enhancement 9) -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabNearbyPlaces"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="225dp"
+            android:contentDescription="Find nearby safe places"
+            android:src="@drawable/baseline_security_24"
+            app:backgroundTint="@color/teal_accent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:tint="@color/navy_background" />
+
+        <!-- Floating SOS Trigger Area (Kept distinct and elevated) -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabSOS"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="160dp"
+            android:contentDescription="Emergency SOS: Hold to activate"
+            android:src="@drawable/ic_logo_shield_pin"
+            app:backgroundTint="@color/navy_card_elevated"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:tint="@color/sos_red" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Bottom Navigation Bar (Persistent at bottom screen level) -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_bottom_nav_pill"
+        android:elevation="8dp"
+        app:itemBackground="@drawable/bg_nav_item_selected"
+        app:itemIconTint="@color/nav_icon_color"
+        app:itemTextAppearanceActive="@style/BottomNavActiveAppearance"
+        app:itemTextAppearanceInactive="@style/BottomNavInactiveAppearance"
+        app:itemTextColor="@color/nav_text_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
+
+    <LinearLayout
+        android:id="@+id/routeBottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_nav_pill"
+        android:backgroundTint="@color/navy_card"
+        android:elevation="16dp"
+        android:orientation="vertical"
+        app:behavior_hideable="true"
+        app:behavior_peekHeight="220dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:maxHeight="320dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="16dp">
+
+                <!-- Drag Handle indicator -->
+                <View
+                    android:layout_width="40dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:background="#20FFFFFF"
+                    android:backgroundTint="#20FFFFFF" />
+
+                <!-- COLLAPSED HEADER CONTAINER -->
+                <RelativeLayout
+                    android:id="@+id/bottomSheetHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+
+                    <!-- Safety Score Ring and Text Inside -->
+                    <FrameLayout
+                        android:id="@+id/layoutScoreRingContainer"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true">
+
+                        <!-- Score Progress Circular Track -->
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/pbScoreRing"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:indeterminate="false"
+                            app:trackColor="@color/navy_card_elevated"
+                            app:trackThickness="4dp"
+                            app:indicatorSize="52dp"
+                            android:max="100"
+                            android:progress="86" />
+
+                        <!-- Inner score indicator -->
+                        <TextView
+                            android:id="@+id/tvScoreRingText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="86"
+                            android:textColor="@color/white"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+
+                    <!-- Route Title, Info, and Risk Rating -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="14dp"
+                        android:layout_toStartOf="@+id/btnQuickStartNav"
+                        android:layout_toEndOf="@id/layoutScoreRingContainer"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvBottomSheetTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Safest Route"
+                                android:textColor="@color/off_white_text"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <!-- Risk Rating Badge -->
+                            <TextView
+                                android:id="@+id/tvBottomSheetRisk"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_pill_button"
+                                android:backgroundTint="@color/teal_accent"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="1dp"
+                                android:text="GOOD"
+                                android:textColor="@color/navy_background"
+                                android:textSize="9sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvBottomSheetETA"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="4.2 km • 18 min"
+                            android:textColor="@color/muted_gray_blue"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Quick Action Start button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickStartNav"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="16dp"
+                        android:text="Start"
+                        android:textColor="@color/navy_background"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/teal_accent"
+                        app:cornerRadius="18dp" />
+
+                </RelativeLayout>
+
+                <!-- Thin divider line -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/navy_card_elevated" />
+
+                <!-- EXPANDED CONTENT WRAPPER -->
+                <LinearLayout
+                    android:id="@+id/layoutBottomSheetExpanded"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="12dp">
+
+                    <!-- 1. "Why this route?" Highlight banner -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/navy_card_elevated"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Why this route?"
+                                android:textColor="@color/teal_accent"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvWhyRoute"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:lineSpacingExtra="1.5dp"
+                                android:text="Loading safety recommendation analysis..."
+                                android:textColor="@color/off_white_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- 2. Dynamic Safety Difference Message -->
+                    <TextView
+                        android:id="@+id/tvSafetyDiffMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_pill_button"
+                        android:backgroundTint="@color/navy_card_elevated"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:textColor="@color/teal_accent"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        tools:text="3 min longer • 18% safer than Fastest Route" />
+
+                    <!-- 3. Safety Factors Progress bars -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Safety Factors Breakdown"
+                        android:textColor="@color/off_white_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <!-- Lighting factor -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="90dp"
+                            android:layout_height="wrap_content"
+                            android:text="💡 Lighting"
+                            android:textColor="@color/muted_gray_blue"
+                            android:textSize="12sp" />
+
+                        <ProgressBar
+                            android:id="@+id/pbFactorLighting"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:max="100"
+                            android:progress="80"
+                            android:progressTint="@color/teal_accent"
+                            android:progressBackgroundTint="@color/navy_card_elevated" />
+
+                        <TextView
+                            android:id="@+id/tvFactorLightingVal"
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="80"
+                            android:textColor="@color/off_white_text"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Crowd factor -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="90dp"
+                            android:layout_height="wrap_content"
+                            android:text="👥 Crowd"
+                            android:textColor="@color/muted_gray_blue"
+                            android:textSize="12sp" />
+
+                        <ProgressBar
+                            android:id="@+id/pbFactorCrowd"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:max="100"
+                            android:progress="70"
+                            android:progressTint="@color/teal_accent"
+                            android:progressBackgroundTint="@color/navy_card_elevated" />
+
+                        <TextView
+                            android:id="@+id/tvFactorCrowdVal"
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="70"
+                            android:textColor="@color/off_white_text"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Crime safety factor -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="90dp"
+                            android:layout_height="wrap_content"
+                            android:text="🚔 Crime Safety"
+                            android:textColor="@color/muted_gray_blue"
+                            android:textSize="12sp" />
+
+                        <ProgressBar
+                            android:id="@+id/pbFactorCrime"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:max="100"
+                            android:progress="85"
+                            android:progressTint="@color/teal_accent"
+                            android:progressBackgroundTint="@color/navy_card_elevated" />
+
+                        <TextView
+                            android:id="@+id/tvFactorCrimeVal"
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="85"
+                            android:textColor="@color/off_white_text"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Road Safety factor -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="90dp"
+                            android:layout_height="wrap_content"
+                            android:text="🛣 Road Safety"
+                            android:textColor="@color/muted_gray_blue"
+                            android:textSize="12sp" />
+
+                        <ProgressBar
+                            android:id="@+id/pbFactorRoad"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:max="100"
+                            android:progress="75"
+                            android:progressTint="@color/teal_accent"
+                            android:progressBackgroundTint="@color/navy_card_elevated" />
+
+                        <TextView
+                            android:id="@+id/tvFactorRoadVal"
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="75"
+                            android:textColor="@color/off_white_text"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- 4. Route Comparison List -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="ROUTE SAFETY COMPARISON"
+                        android:textColor="@color/teal_accent"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvRouteComparison"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- 5. Grouped Safe Havens List -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:id="@+id/tvSafeHavensTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Nearby Verified Safe Havens"
+                            android:textColor="@color/off_white_text"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <!-- Safe Havens filter scrollbar (Hidden as per requirement) -->
+                        <HorizontalScrollView
+                            android:id="@+id/svHavenFilters"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/tvSafeHavensTitle"
+                            android:layout_marginTop="6dp"
+                            android:scrollbars="none"
+                            android:visibility="gone">
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/cgHavenFilters"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:singleLine="true"
+                                app:singleSelection="true">
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipHavenAll"
+                                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="All"
+                                    android:textColor="@color/off_white_text"
+                                    app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipHavenPolice"
+                                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🚔 Police"
+                                    android:textColor="@color/off_white_text"
+                                    app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipHavenHospital"
+                                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🏥 Hospital"
+                                    android:textColor="@color/off_white_text"
+                                    app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipHavenOpenStore"
+                                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🏪 Open Store"
+                                    android:textColor="@color/off_white_text"
+                                    app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipHavenMonuments"
+                                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🏛️ Monuments"
+                                    android:textColor="@color/off_white_text"
+                                    app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                            </com.google.android.material.chip.ChipGroup>
+                        </HorizontalScrollView>
+
+                    </RelativeLayout>
+
+                    <!-- Safe Places Group List recycler -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvSafePlaces"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:orientation="horizontal" />
+
+                    <!-- 6. Blinking Community Alerts Summary Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cvCommunityAlertsSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="@color/navy_card_elevated"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="12dp">
+
+                            <View
+                                android:id="@+id/viewAlertDot"
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:layout_alignParentStart="true"
+                                android:layout_centerVertical="true"
+                                android:background="@drawable/circle_dot"
+                                android:backgroundTint="@color/sos_red" />
+
+                            <TextView
+                                android:id="@+id/tvAlertSummaryText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_toStartOf="@+id/btnViewAlerts"
+                                android:layout_toEndOf="@id/viewAlertDot"
+                                android:text="3 safety reports nearby"
+                                android:textColor="@color/off_white_text"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <Button
+                                android:id="@+id/btnViewAlerts"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:text="View →"
+                                android:textColor="@color/teal_accent"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- 7. Safe Arrival Check-In Timer settings -->
+                    <LinearLayout
+                        android:id="@+id/layoutETAPicker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="🛡️ Safe Arrival Check-In:"
+                                android:textColor="@color/muted_gray_blue"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <ImageButton
+                                android:id="@+id/btnMinusTime"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:src="@android:drawable/ic_menu_revert"
+                                app:tint="@color/teal_accent" />
+
+                            <TextView
+                                android:id="@+id/tvTimerValue"
+                                android:layout_width="60dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="15 min"
+                                android:textColor="@color/off_white_text"
+                                android:textStyle="bold" />
+
+                            <ImageButton
+                                android:id="@+id/btnPlusTime"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:src="@android:drawable/ic_input_add"
+                                app:tint="@color/teal_accent" />
+                        </LinearLayout>
+
+                        <!-- preset chip group -->
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/chipGroupETAPresets"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="4dp"
+                            app:singleSelection="true">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chip15"
+                                style="@style/Widget.MaterialComponents.Chip.Choice"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="15m"
+                                android:textColor="@color/off_white_text"
+                                app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chip30"
+                                style="@style/Widget.MaterialComponents.Chip.Choice"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="30m"
+                                android:textColor="@color/off_white_text"
+                                app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chip45"
+                                style="@style/Widget.MaterialComponents.Chip.Choice"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="45m"
+                                android:textColor="@color/off_white_text"
+                                app:chipBackgroundColor="@color/navy_card_elevated" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chip60"
+                                style="@style/Widget.MaterialComponents.Chip.Choice"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="60m"
+                                android:textColor="@color/off_white_text"
+                                app:chipBackgroundColor="@color/navy_card_elevated" />
+                        </com.google.android.material.chip.ChipGroup>
+                    </LinearLayout>
+
+                    <!-- 8. Active Trip Sharing status banner -->
+                    <TextView
+                        android:id="@+id/tvTripSharingStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:gravity="center"
+                        android:text="🟢 Trip Shared • 0 contacts watching"
+                        android:textColor="@color/muted_gray_blue"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Fixed Primary Start Safe Navigation Button Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/navy_card"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartNav"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Start Safe Navigation"
+                android:textColor="@color/navy_background"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/teal_accent"
+                app:cornerRadius="28dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Hidden compatibility and error states -->
+    <TextView
+        android:id="@+id/tvSafetyScore"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <TextView
+        android:id="@+id/tvRiskLevel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <TextView
+        android:id="@+id/tvCollapseHint"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <androidx.cardview.widget.CardView
+        android:id="@+id/safetyCard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/layoutSafetyHeader"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/layoutSafetyDetails"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <TextView
+        android:id="@+id/tvRecommendedRoute"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <TextView
+        android:id="@+id/tvSafetyBreakdown"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <TextView
+        android:id="@+id/tvForecast"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/layoutRouteComparisonContainer"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleRouteSelection"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSafest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFastest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTourist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAccessible"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <!-- Additional compatibility views for R.id resolution -->
+    <Button
+        android:id="@+id/btnFindSafeRoute"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabNearby"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabTTS"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/layoutSafePlacesList"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/layoutHazardsList"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvSafePlacesHeader"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvHazardsHeader"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/btnRepeatInstruction"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvAccessBadge"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvLandmarksCallout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

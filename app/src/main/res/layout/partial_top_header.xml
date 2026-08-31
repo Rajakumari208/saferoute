@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/topHeaderRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="64dp"
+    android:background="@drawable/bg_home_header_gradient"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="8dp">
+
+    <!-- Back Button (Optional) -->
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Go back"
+        android:src="?android:attr/homeAsUpIndicator"
+        android:stateListAnimator="@animator/button_press_animator"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/teal_accent" />
+
+    <!-- Avatar (48dp x 48dp touch target with 40dp icon and 2dp teal status ring) -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/headerAvatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        app:layout_constraintStart_toEndOf="@+id/btnBack"
+        android:layout_marginStart="0dp"
+        android:padding="4dp"
+        android:clickable="true"
+        android:contentDescription="User profile picture"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:scaleType="centerCrop"
+        android:src="@drawable/outline_account_child_24"
+        android:stateListAnimator="@animator/button_press_animator"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/circleImage"
+        app:strokeColor="@color/teal_accent"
+        app:strokeWidth="2dp" />
+
+    <!-- Name / Dynamic Greeting & Subtitle Stack (Immediately beside Avatar) -->
+    <LinearLayout
+        android:id="@+id/headerTextContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:stateListAnimator="@animator/button_press_animator"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/notificationBellContainer"
+        app:layout_constraintStart_toEndOf="@+id/headerAvatar"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/headerGreeting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/off_white_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="Hi, User 👋" />
+
+        <TextView
+            android:id="@+id/headerSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Stay safe today"
+            android:textColor="@color/muted_gray_blue"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Centered Screen Title (Shown when Profile is false) -->
+    <TextView
+        android:id="@+id/headerTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SafeRoute"
+        android:textColor="@color/off_white_text"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Notification Bell FrameLayout (Far-right 48dp touch target) -->
+    <FrameLayout
+        android:id="@+id/notificationBellContainer"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:clickable="true"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ivNotificationBell"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:contentDescription="View Notifications"
+            android:src="@drawable/outline_add_alert_24"
+            app:tint="@color/muted_gray_blue" />
+
+        <TextView
+            android:id="@+id/tvNotificationBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_notification_badge"
+            android:gravity="center"
+            android:minWidth="14dp"
+            android:paddingHorizontal="4dp"
+            android:paddingVertical="1dp"
+            android:textColor="@color/white"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="3" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/outline_emergency_home_24"
+        android:title="Home" />
+    <item
+        android:id="@+id/nav_explore"
+        android:icon="@drawable/outline_add_location_24"
+        android:title="Explore" />
+    <item
+        android:id="@+id/nav_community"
+        android:icon="@drawable/outline_add_alert_24"
+        android:title="Activity" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/outline_account_child_24"
+        android:title="Profile" />
+</menu>

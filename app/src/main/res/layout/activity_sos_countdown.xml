@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sosRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_background">
+
+    <!-- Top Navigation / Header Bar -->
+    <RelativeLayout
+        android:id="@+id/sosHeaderBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvSosAppTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:text="SafeRoute SOS"
+            android:textColor="@color/off_white_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- LIVE GPS Status Pill Top-Right -->
+        <LinearLayout
+            android:id="@+id/pillLiveGps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_pill_button"
+            android:backgroundTint="@color/navy_card_elevated"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp">
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/circle_dot"
+                android:backgroundTint="@color/safe_emerald" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="LIVE GPS"
+                android:textColor="@color/safe_emerald"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Trusted Contacts Status Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardSosStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="@color/navy_card"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:strokeColor="@color/navy_card_elevated"
+        app:strokeWidth="1dp"
+        app:layout_constraintTop_toBottomOf="@+id/sosHeaderBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_security_24"
+                app:tint="@color/teal_accent" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvContactsStatusTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Trusted Contacts / Alert ready"
+                    android:textColor="@color/off_white_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvContactsStatusSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="3 Contacts active • GPS lock verified"
+                    android:textColor="@color/muted_gray_blue"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Large Circular Hold-to-Activate Control Container -->
+    <FrameLayout
+        android:id="@+id/containerSosCircle"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cardSosStatus">
+
+        <!-- Pulsing Soft Outer Glow Ring -->
+        <View
+            android:id="@+id/viewSosPulse"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_gravity="center"
+            android:alpha="0.25"
+            android:background="@drawable/bg_splash_radial"
+            android:backgroundTint="@color/sos_red" />
+
+        <!-- Outer Ring Accent -->
+        <View
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#33E5484D" />
+
+        <!-- Main Interactive Button Circle -->
+        <FrameLayout
+            android:id="@+id/btnSosCircleControl"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="@color/sos_red"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/ivSosCenterIcon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_logo_shield_pin"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/tvCountdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="HOLD SOS"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Sheet Container with Drag Handle & 3x2 Quick-Action Grid -->
+    <LinearLayout
+        android:id="@+id/layoutPreActivationSheet"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_bottom_sheet"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/containerSosCircle">
+
+        <!-- Sheet Drag Handle Divider -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="#3B4262" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:text="Emergency Quick Actions"
+            android:textColor="@color/muted_gray_blue"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- 3x2 Grid Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Police -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQuickPolice"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="Police"
+                android:textColor="@color/off_white_text"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/baseline_security_24"
+                app:iconTint="@color/teal_accent"
+                app:strokeColor="@color/navy_card_elevated" />
+
+            <!-- Ambulance -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQuickAmbulance"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:text="Medical"
+                android:textColor="@color/off_white_text"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/outline_add_location_24"
+                app:iconTint="@color/sos_red"
+                app:strokeColor="@color/navy_card_elevated" />
+
+            <!-- Send SMS -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQuickSms"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="Force SMS"
+                android:textColor="@color/off_white_text"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/outline_add_alert_24"
+                app:iconTint="@color/warning_amber"
+                app:strokeColor="@color/navy_card_elevated" />
+        </LinearLayout>
+
+        <!-- 3x2 Grid Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <!-- Flashlight -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQuickFlashlight"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="Flashlight"
+                android:textColor="@color/off_white_text"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_search_24"
+                app:iconTint="@color/off_white_text"
+                app:strokeColor="@color/navy_card_elevated" />
+
+            <!-- Siren -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQuickSiren"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:text="Siren"
+                android:textColor="@color/off_white_text"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/outline_add_alert_24"
+                app:iconTint="@color/sos_red"
+                app:strokeColor="@color/navy_card_elevated" />
+
+            <!-- Live Link -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQuickLiveLink"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="Share Link"
+                android:textColor="@color/off_white_text"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_share_24"
+                app:iconTint="@color/teal_accent"
+                app:strokeColor="@color/navy_card_elevated" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelCountdown"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/navy_card_elevated"
+            android:text="CANCEL SOS"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            app:cornerRadius="28dp" />
+    </LinearLayout>
+
+    <!-- Full-Bleed Overlay for "SOS ACTIVATED" State -->
+    <LinearLayout
+        android:id="@+id/layoutSosActivatedContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/sos_red"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="48dp"
+            android:src="@drawable/ic_logo_shield_pin"
+            app:tint="@color/white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="SOS ACTIVATED"
+            android:textColor="@color/white"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Broadcasting live location &amp; dispatching alerts"
+            android:textColor="#E0FFFFFF"
+            android:textSize="15sp" />
+
+        <!-- Checklist Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_rounded_input"
+            android:backgroundTint="#33000000"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✓ Emergency Services &amp; Police Alerted"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="✓ Location Live Tracking Active"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="✓ Trusted Contacts Notified via SMS"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- CANCEL ALERT Pill Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelSos"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginBottom="32dp"
+            android:backgroundTint="@color/navy_background"
+            android:text="CANCEL ALERT"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:cornerRadius="32dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

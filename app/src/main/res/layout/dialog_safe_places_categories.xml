@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="#3B4262" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Find Safe Places Nearby"
+        android:textColor="@color/off_white_text"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Select a category to view on the map"
+        android:textColor="@color/muted_gray_blue"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHospital"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🏥 Hospital"
+            android:textAlignment="viewStart"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/navy_card_elevated" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPolice"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:text="🚔 Police Station"
+            android:textAlignment="viewStart"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/navy_card_elevated" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTourist"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:text="📸 Tourist Spot"
+            android:textAlignment="viewStart"
+            android:textAllCaps="false"
+            android:textColor="@color/off_white_text"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/navy_card_elevated" />
+
+    </LinearLayout>
+</LinearLayout>

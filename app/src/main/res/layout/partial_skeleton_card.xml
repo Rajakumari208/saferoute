@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardSkeletonRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="@color/navy_card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp"
+    app:strokeColor="@color/navy_card_elevated"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <View
+            android:id="@+id/viewSkeletonIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:alpha="0.2"
+            android:background="@drawable/bg_profile_image"
+            android:backgroundTint="@color/muted_gray_blue" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/viewSkeletonTitle"
+                android:layout_width="140dp"
+                android:layout_height="16dp"
+                android:alpha="0.2"
+                android:background="@drawable/bg_pill_button"
+                android:backgroundTint="@color/muted_gray_blue" />
+
+            <View
+                android:id="@+id/viewSkeletonBody"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="8dp"
+                android:alpha="0.15"
+                android:background="@drawable/bg_pill_button"
+                android:backgroundTint="@color/muted_gray_blue" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

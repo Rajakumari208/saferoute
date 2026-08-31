@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // 1. Users collection
+    match /Users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // Emergency Contacts subcollection
+      match /EmergencyContacts/{contactId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Companion Viewers subcollection (Live Tracking)
+      match /CompanionViewers/{viewerId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Notifications subcollection
+      match /Notifications/{notificationId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // 2. Community Reports
+    match /communityReports/{reportId} {
+      // Authenticated users can read and create community safety warnings
+      allow read, create: if isAuthenticated();
+      // Allow updates only for modifying confirmations/disputes counters/lists
+      allow update: if isAuthenticated() && 
+                    (request.resource.data.diff(resource.data).affectedKeys()
+                    .hasOnly(['confirmedCount', 'confirmedByUids', 'disputeCount', 'verificationState', 'confidence']));
+      // Only the author can delete their report
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    // 3. Route Choice Log (Dataset Collection)
+    match /RouteChoiceLog/{tripId} {
+      // Only the trip owner can read, write, or update their logged route choice decisions
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow read, update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow delete: if false; // Route logs are permanent logs for ML training
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layoutErrorRetryContainer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <ImageView
+        android:id="@+id/ivErrorIcon"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/baseline_security_24"
+        app:tint="@color/sos_red" />
+
+    <TextView
+        android:id="@+id/tvErrorTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/off_white_text"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="Unable to load feed data" />
+
+    <TextView
+        android:id="@+id/tvErrorMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:textColor="@color/muted_gray_blue"
+        android:textSize="13sp"
+        tools:text="Check your network connection or tap retry to attempt loading again." />
+
+    <Button
+        android:id="@+id/btnRetry"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="@color/navy_card"
+        android:paddingHorizontal="28dp"
+        android:text="Retry"
+        android:textColor="@color/teal_accent"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:cornerRadius="22dp"
+        app:strokeColor="@color/teal_accent"
+        app:strokeWidth="1dp" />
+
+</LinearLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:translateX="18"
+        android:translateY="18"
+        android:scaleX="0.66"
+        android:scaleY="0.66">
+        <!-- Shield with Gradient -->
+        <path
+            android:pathData="M54,10L20,25V55C20,78 40,98 54,105C68,98 88,78 88,55V25L54,10Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="20"
+                    android:startY="10"
+                    android:endX="88"
+                    android:endY="105"
+                    android:type="linear">
+                    <item android:offset="0" android:color="#FF2196F3" /> <!-- Blue -->
+                    <item android:offset="1" android:color="#FF4CAF50" /> <!-- Green -->
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Location Pin -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,30C46,30 40,36 40,44C40,54 54,72 54,72C54,72 68,54 68,44C68,36 62,30 54,30ZM54,50C50.7,50 48,47.3 48,44C48,40.7 50.7,38 54,38C57.3,38 60,40.7 60,44C60,47.3 57.3,50 54,50Z" />
+
+        <!-- Road Path -->
+        <path
+            android:strokeWidth="3"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:pathData="M44,80 Q54,75 64,80" />
+    </group>
+
+</vector>

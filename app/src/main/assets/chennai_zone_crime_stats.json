@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "source": "data.opencity.in (Greater Chennai Police District Crime Statistics)",
+    "region": "Greater Chennai Police Commissionerate & Metropolitan Area",
+    "year": "2022-2023",
+    "bounds": {
+      "min_lat": 12.75,
+      "max_lat": 13.35,
+      "min_lon": 79.95,
+      "max_lon": 80.38
+    }
+  },
+  "zones": [
+    {
+      "zone_id": "chennai_south",
+      "zone_name": "Chennai South (Adyar / Mylapore / T. Nagar)",
+      "centroid_lat": 13.0067,
+      "centroid_lon": 80.2571,
+      "max_radius_km": 8.0,
+      "total_ipc_crimes_annual": 3120,
+      "crimes_against_women_annual": 185,
+      "normalized_safety_baseline": 78.0
+    },
+    {
+      "zone_id": "chennai_central",
+      "zone_name": "Chennai Central (Anna Nagar / Egmore / Kilpauk)",
+      "centroid_lat": 13.0878,
+      "centroid_lon": 80.2184,
+      "max_radius_km": 7.0,
+      "total_ipc_crimes_annual": 3840,
+      "crimes_against_women_annual": 240,
+      "normalized_safety_baseline": 66.0
+    },
+    {
+      "zone_id": "chennai_north",
+      "zone_name": "Chennai North (Royapuram / Tondiarpet / Madhavaram)",
+      "centroid_lat": 13.1310,
+      "centroid_lon": 80.2810,
+      "max_radius_km": 7.5,
+      "total_ipc_crimes_annual": 4210,
+      "crimes_against_women_annual": 290,
+      "normalized_safety_baseline": 58.0
+    },
+    {
+      "zone_id": "chennai_east",
+      "zone_name": "Chennai East (Harbour / George Town / Triplicane)",
+      "centroid_lat": 13.0839,
+      "centroid_lon": 80.2885,
+      "max_radius_km": 5.0,
+      "total_ipc_crimes_annual": 4580,
+      "crimes_against_women_annual": 310,
+      "normalized_safety_baseline": 54.0
+    },
+    {
+      "zone_id": "tambaram",
+      "zone_name": "Tambaram Police Commissionerate (Chromepet / Medavakkam)",
+      "centroid_lat": 12.9249,
+      "centroid_lon": 80.1278,
+      "max_radius_km": 12.0,
+      "total_ipc_crimes_annual": 2890,
+      "crimes_against_women_annual": 160,
+      "normalized_safety_baseline": 82.0
+    },
+    {
+      "zone_id": "avadi",
+      "zone_name": "Avadi Police Commissionerate (Ambattur / Poonamallee)",
+      "centroid_lat": 13.1167,
+      "centroid_lon": 80.1000,
+      "max_radius_km": 12.0,
+      "total_ipc_crimes_annual": 3350,
+      "crimes_against_women_annual": 210,
+      "normalized_safety_baseline": 72.0
+    }
+  ]
+}

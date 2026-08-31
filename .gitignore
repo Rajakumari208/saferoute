@@ -1,0 +1,37 @@
+# Gradle & Android Build Artifacts
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aar
+*.zip
+*.tar.gz
+
+# IDE files
+.idea/
+*.iml
+.DS_Store
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+captures/
+.externalNativeBuild
+.cxx
+
+# Python Backend
+backend/venv/
+backend/__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Logs & Temporary Test Files
+*.log
+crash_log.txt
+full_log.txt
+full_log_verify.txt
+test_avatar.jpg

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:drawable="@drawable/baseline_security_24"
+        android:width="100dp"
+        android:height="100dp"
+        android:gravity="center" />
+    <item
+        android:drawable="@drawable/outline_add_location_24"
+        android:width="40dp"
+        android:height="40dp"
+        android:gravity="center"
+        android:top="5dp">
+        <shape>
+            <solid android:color="@color/teal_accent" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.SafeRoute" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- The dark theme is now the default app theme defined in values/themes.xml.
+             Settings here are redundant but kept for consistency. -->
+    </style>
+</resources>

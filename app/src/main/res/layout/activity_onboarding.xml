@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#081B33"
+    android:padding="24dp">
+
+    <!-- ViewFlipper to switch between steps -->
+    <ViewFlipper
+        android:id="@+id/viewFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintBottom_toTopOf="@+id/layoutNavigation"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- STEP 1: Welcome -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/baseline_security_24"
+                app:tint="#2DD9C0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Welcome to SafeRoute"
+                android:textColor="#F5F7FA"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Your personal safety-aware navigation system. We rank and explain routes based on real-time lighting, pedestrian activity, and community verified alerts."
+                android:textColor="#8B92B8"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp" />
+        </LinearLayout>
+
+        <!-- STEP 2: SOS & Gestures walkthrough -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/outline_emergency_home_24"
+                app:tint="#2DD9C0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="SOS &amp; Shake Gestures"
+                android:textColor="#F5F7FA"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="• Manual SOS: Hold button for 2s (with a 3s cancel window).\n\n• Single Shake: Triggers a full emergency SOS alert to contacts.\n\n• Double Shake: Simulates an incoming Fake Call to help you exit uncomfortable situations.\n\n• Triple Shake: Sends a quick 'I'm okay' check-in SMS to your primary contact."
+                android:textColor="#8B92B8"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp" />
+        </LinearLayout>
+
+        <!-- STEP 3: Location Permission -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/ic_my_location_24"
+                app:tint="#2DD9C0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Enable Location Services"
+                android:textColor="#F5F7FA"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="SafeRoute requires your device's location to scan for nearby hazards, analyze segment safety, and track your journeys securely."
+                android:textColor="#8B92B8"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGrantLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_marginTop="32dp"
+                android:text="Grant Location Permission"
+                android:textAllCaps="false"
+                android:textColor="#081B33"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="#2DD9C0"
+                app:cornerRadius="25dp" />
+        </LinearLayout>
+
+        <!-- STEP 3: Emergency Contacts -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/ic_phone_24"
+                app:tint="#2DD9C0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Add Trusted Contact"
+                android:textColor="#F5F7FA"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Enter an optional primary contact who will receive automatic SMS updates and real-time links when you trigger an SOS alert."
+                android:textColor="#8B92B8"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp" />
+
+            <EditText
+                android:id="@+id/etOnboardingContactName"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_rounded_input"
+                android:hint="Contact Name"
+                android:inputType="textPersonName"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F5F7FA"
+                android:textColorHint="#8B92B8" />
+
+            <EditText
+                android:id="@+id/etOnboardingContactPhone"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_rounded_input"
+                android:hint="Phone Number (e.g. +91XXXXXXXXXX)"
+                android:inputType="phone"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F5F7FA"
+                android:textColorHint="#8B92B8" />
+        </LinearLayout>
+
+        <!-- STEP 4: Choose Preferences -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/ic_layers_24"
+                app:tint="#2DD9C0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Routing Preferences"
+                android:textColor="#F5F7FA"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="How should SafeRoute recommend routes? You can adjust this anytime."
+                android:textColor="#8B92B8"
+                android:textSize="14sp"
+                android:gravity="center" />
+
+            <RadioGroup
+                android:id="@+id/rgPreferences"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbPrefSafest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="🛡️ Safety First (Highly recommended)"
+                    android:textColor="#F5F7FA"
+                    android:textSize="15sp"
+                    android:layout_marginBottom="12dp" />
+
+                <RadioButton
+                    android:id="@+id/rbPrefBalanced"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚖️ Balanced (Safety &amp; Speed)"
+                    android:textColor="#F5F7FA"
+                    android:textSize="15sp"
+                    android:layout_marginBottom="12dp" />
+
+                <RadioButton
+                    android:id="@+id/rbPrefFastest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚡ Fastest (Time prioritize)"
+                    android:textColor="#F5F7FA"
+                    android:textSize="15sp" />
+            </RadioGroup>
+        </LinearLayout>
+
+    </ViewFlipper>
+
+    <!-- Navigation Buttons layout -->
+    <LinearLayout
+        android:id="@+id/layoutNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <Button
+            android:id="@+id/btnOnboardingBack"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:text="Back"
+            android:textAllCaps="false"
+            android:textColor="#8B92B8"
+            android:textSize="16sp"
+            android:visibility="invisible" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnOnboardingNext"
+            android:layout_width="120dp"
+            android:layout_height="50dp"
+            android:text="Next"
+            android:textAllCaps="false"
+            android:textColor="#081B33"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="#2DD9C0"
+            app:cornerRadius="25dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

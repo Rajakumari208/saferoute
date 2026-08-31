@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- SafeRoute Theme Palette Redesign -->
+    <color name="navy_background">#081B33</color>
+    <color name="navy_card">#101D2E</color>
+    <color name="teal_accent">#00A896</color>
+    <color name="safe_emerald">#1FA774</color>
+    <color name="warning_amber">#F2B84B</color>
+    <color name="sos_red">#E5484D</color>
+    <color name="light_background">#F7F9FC</color>
+
+    <color name="off_white_text">#F5F7FA</color>
+    <color name="muted_gray_blue">#8B92B8</color>
+
+    <color name="navy_gradient_start">#101D2E</color>
+    <color name="navy_gradient_end">#081B33</color>
+    <color name="mint_accent_soft">#8EE8C4</color>
+    <color name="navy_card_elevated">#152844</color>
+</resources>
